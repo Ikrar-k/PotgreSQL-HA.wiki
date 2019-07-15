@@ -1,24 +1,32 @@
 **Installation using yum **
 
 -	To install the postgres, libcu packages are mandatory
-Yum install libicu libicuuc.so.50 libicui18n.so.50 –y
+
+_Yum install libicu libicuuc.so.50 libicui18n.so.50 –y_
+
 -	Add the below url in repository and install through yum
+
 rpm -Uvh https://yum.postgresql.org/11/redhat/rhel-7-x86_64/pgdg-centos11-11-2.noarch.rpm
-[root@localhost ~]# rpm -Uvh https://yum.postgresql.org/11/redhat/rhel-7-x86_64/pgdg-centos11-11-2.noarch.rpm
+
+_[root@localhost ~]# rpm -Uvh https://yum.postgresql.org/11/redhat/rhel-7-x86_64/pgdg-centos11-11-2.noarch.rpm_
+
 Retrieving https://yum.postgresql.org/11/redhat/rhel-7-x86_64/pgdg-centos11-11-2.noarch.rpm
 warning: /var/tmp/rpm-tmp.owIHCr: Header V4 DSA/SHA1 Signature, key ID 442df0f8: NOKEY
 Preparing...                          ################################# [100%]
 Updating / installing...
    1:pgdg-redhat-repo-42.0-4          ################################# [100%]
 
-yum install postgresql11-server –y
+
+_yum install postgresql11-server –y_
+
 Installed:
   postgresql11-server.x86_64 0:11.2-2PGDG.rhel7
 Dependency Installed:
   postgresql11.x86_64 0:11.2-2PGDG.rhel7                                                                             postgresql11-libs.x86_64 0:11.2-2PGDG.rhel7
 Complete!
 -	Create the template0, template1 and postgres database using initdb
-[root@localhost ~]# /usr/pgsql-11/bin/postgresql-11-setup initdb
+_[root@localhost ~]# /usr/pgsql-11/bin/postgresql-11-setup initdb_
+
 Initializing database ... OK
 -	Start and enable the postgres via systemctl in RHEL7
 [root@localhost ~]# systemctl start postgresql-11.service
@@ -27,7 +35,8 @@ Created symlink from /etc/systemd/system/multi-user.target.wants/postgresql-11.s
 
 -	Check the status via systemctl
 
-[root@localhost ~]# systemctl status postgresql-11.service
+_[root@localhost ~]# systemctl status postgresql-11.service_
+
 ● postgresql-11.service - PostgreSQL 11 database server
    Loaded: loaded (/usr/lib/systemd/system/postgresql-11.service; enabled; vendor preset: disabled)
    Active: active (running) since Fri 2019-05-03 07:39:22 EDT; 17s ago
