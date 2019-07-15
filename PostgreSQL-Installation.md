@@ -1,4 +1,4 @@
-**Installation using yum **
+****Installation using yum ****
 
 -	To install the postgres, libcu packages are mandatory
 
