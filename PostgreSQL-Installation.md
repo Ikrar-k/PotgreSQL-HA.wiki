@@ -116,7 +116,7 @@ _bash-4.2$ vim /u02/pgdatabase/data/postgresql.conf_
 
 _listen_addresses = '*'_
 
-_port = 5432 _
+_port = 5432_
 
 _max_connections = 500_
 
@@ -239,6 +239,7 @@ Please wait while Setup installs PostgreSQL on your computer.
  Installing
 
  0% ______________ 50% ______________ 100%
+
  #########################################
 
 Setup has finished installing PostgreSQL on your computer.
