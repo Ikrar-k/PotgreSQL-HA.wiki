@@ -32,16 +32,23 @@ _[root@localhost ~]# systemctl status postgresql-11.service_
  Main PID: 2755 (postmaster)
    CGroup: /system.slice/postgresql-11.service
            ├─2755 /usr/pgsql-11/bin/postmaster -D /var/lib/pgsql/11/data/
+
            ├─2758 postgres: logger
+
            ├─2760 postgres: checkpointer
+
            ├─2761 postgres: background writer
+
            ├─2762 postgres: walwriter
+
            ├─2763 postgres: autovacuum launcher
+
            ├─2764 postgres: stats collector
+
            └─2765 postgres: logical replication launcher
 
 
-**Installation using source package**
+### **Installation using source package**
 
 -	First install required prerequisites such as gcc, readline-devel and zlib-devel using package manager as shown
 
@@ -120,7 +127,7 @@ postgres=#
 	If PostgreSQL is running from different port( other than default port 5432)  you must use below command to connect
 Psql –p <port_number> 
 
-**Interactive installation**
+### **Interactive installation**
 
 -	Download the package using wget or through winscp (wget may not work) 
 
@@ -133,9 +140,9 @@ _bash-4.2$ chmod +x postgresql-10.7-2-linux-x64.run_
 
 _[root@ikrar app]# ./postgresql-10.7-2-linux-x64.run_
 
-----------------------------------------------------------------------------
+
 Welcome to the PostgreSQL Setup Wizard.
-----------------------------------------------------------------------------
+
 Please specify the directory where PostgreSQL will be installed.
 
 Installation Directory [/opt/PostgreSQL/10]: /u01/app/PostgreSQL-10
