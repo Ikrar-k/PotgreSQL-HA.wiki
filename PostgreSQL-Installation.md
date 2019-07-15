@@ -78,16 +78,23 @@ PostgreSQL installation complete.
 -	Now create a postgres user and directory to be used as data directory for initializing database cluster. Owner of this data directory should be postgres user and permissions should be 700 and also set path for PostgreSQL binaries for our ease
 
 _[root@localhost postgresql-11.1]# useradd postgres_
+
 _[root@localhost postgresql-11.1]# passwd postgres_
+
 _[root@localhost postgresql-11.1]# mkdir -p /u02/pgdatabase/data_
+
 _[root@localhost postgresql-11.1]# chown -R postgres /u02/pgdatabase_
+
 _[root@localhost postgresql-11.1]# echo 'export PATH=$PATH:/u01/app/PostgreSQL-11/bin' > /etc/profile.d/postgres.sh_
+
 
 
 -	Now initialize database using the following command as postgres user
 
 _[root@localhost postgresql-11.1]# su postgres_
+
 _bash-4.2$ export PATH=$PATH:/u01/app/PostgreSQL-11/bin_
+
 _bash-4.2$  initdb -D /u02/pgdatabase/data -U postgres -W_
 
 
@@ -100,6 +107,7 @@ _max_connections = 500_
 -	After initializing database, start the database cluster or if you need to change port or listen address for server, edit the postgresql.conf file in data directory of database server
 
 _bash-4.2$ mkdir -p /u02/pgdatabase/data/db_logs_
+
 _bash-4.2$ pg_ctl -D /u02/pgdatabase/data -l /u02/pgdatabase/data/db_logs/start.log start_
 
 waiting for server to start.... done
@@ -132,7 +140,6 @@ Please specify the directory where PostgreSQL will be installed.
 
 Installation Directory [/opt/PostgreSQL/10]: /u01/app/PostgreSQL-10
 
-----------------------------------------------------------------------------
 Select the components you want to install; clear the components you do not want
 to install. Click Next when you are ready to continue.
 
@@ -141,19 +148,19 @@ pgAdmin 4 [Y/n] :Y
 Stack Builder [Y/n] :Y
 Command Line Tools [Y/n] :Y
 Is the selection above correct? [Y/n]: Y
-----------------------------------------------------------------------------
+
 Please select a directory under which to store your data.
 Data Directory [/u01/app/PostgreSQL-10/data]: /u02/PostgreSQL-10/data
-----------------------------------------------------------------------------
+
 Please provide a password for the database superuser (postgres). A locked Unix
 user account (postgres) will be created if not present.
 
 Password :
 Retype password :
-----------------------------------------------------------------------------
+
 Please select the port number the server should listen on.
 Port [5432]: 5432
-----------------------------------------------------------------------------
+
 Advanced Options
 Select the locale to be used by the new database cluster.
 Locale
@@ -165,7 +172,7 @@ Locale
 [774] zu_ZA.iso88591
 [775] zu_ZA.utf8
 Please choose an option [1] : 1
-----------------------------------------------------------------------------
+
 Pre Installation Summary
 The following settings will be used for the installation::
 Installation Directory: /u01/app/PostgreSQL-10
@@ -179,15 +186,15 @@ Command Line Tools Installation Directory: /u01/app/PostgreSQL-10
 pgAdmin4 Installation Directory: /u01/app/PostgreSQL-10/pgAdmin 4
 Stack Builder Installation Directory: /u01/app/PostgreSQL-10
 Press [Enter] to continue:
----------------------------------------------------------------------------
+
 Setup is now ready to begin installing PostgreSQL on your computer.
 Do you want to continue? [Y/n]: Y
-----------------------------------------------------------------------------
+
 Please wait while Setup installs PostgreSQL on your computer.
  Installing
  0% ______________ 50% ______________ 100%
  #########################################
-----------------------------------------------------------------------------
+
 Setup has finished installing PostgreSQL on your computer.
 
 - connect to postgres 
