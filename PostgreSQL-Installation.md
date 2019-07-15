@@ -25,6 +25,7 @@ Dependency Installed:
   postgresql11.x86_64 0:11.2-2PGDG.rhel7                                                                             postgresql11-libs.x86_64 0:11.2-2PGDG.rhel7
 Complete!
 -	Create the template0, template1 and postgres database using initdb
+
 _[root@localhost ~]# /usr/pgsql-11/bin/postgresql-11-setup initdb_
 
 Initializing database ... OK
